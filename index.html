@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b1020"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Bucketlist"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>150+ Things I wanna do in my life</title>
+<style>
+:root{--bg:#0b1020;--pn:#141c33;--ln:#2a3552;--tx:#e8ecf7;--mu:#8e9bb8;--or:#f97316}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;color:var(--tx);font:16px/1.5 "Avenir Next",ui-rounded,"Segoe UI",system-ui,sans-serif;
+background:radial-gradient(1100px 650px at 15% 0,#1e293b,transparent),radial-gradient(900px 600px at 90% 100%,#2b1a3d,transparent),var(--bg)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--ln);background:var(--pn);border-radius:8px;padding:.45rem .9rem}
+button:hover{border-color:var(--or)}:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+input,select{background:#0e1529;border:1px solid var(--ln);border-radius:8px;padding:.5rem .7rem}
+main{max-width:1200px;margin:auto;padding:max(1rem,env(safe-area-inset-top)) 1rem 3rem}
+header{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start}
+h1{margin:0;font-size:clamp(1.5rem,4.2vw,2.8rem);line-height:1.1;letter-spacing:-.02em;font-weight:800}
+#stat{margin:.4rem 0 0;color:var(--mu)}#stat b{color:var(--or)}
+nav{display:flex;gap:.4rem;flex-wrap:wrap;margin:1.2rem 0}
+nav .on{background:var(--or);border-color:var(--or);color:#1a0d02;font-weight:700}
+#sky{position:relative}
+#cv{width:100%;height:clamp(440px,76vh,780px);border:1px solid var(--ln);border-radius:14px;background:#070b17;touch-action:manipulation}
+#tip{position:absolute;pointer-events:none;background:#0b1020ee;border:1px solid var(--ln);border-radius:8px;padding:.35rem .6rem;font-size:.85rem;max-width:240px;transform:translate(-50%,-130%)}
+.hint{color:var(--mu);font-size:.85rem;margin:.5rem 0 0}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem;margin-bottom:1.2rem}
+.card{display:grid;gap:.4rem;text-align:left;padding:1rem;border-left:4px solid var(--c)}
+.card.on{background:#1b2542;border-color:var(--c)}.card b{font-size:1.1rem}.card span{color:var(--mu)}
+.card i{display:block;height:6px;border-radius:3px;background:#0e1529}.card u{display:block;height:100%;border-radius:3px;background:var(--c)}
+.bar{display:flex;gap:.6rem;margin-bottom:1rem}.bar input{flex:1}
+h3{margin:1.6rem 0 .4rem;color:var(--c)}
+.row{display:flex;align-items:center;gap:.7rem;padding:.5rem .3rem;border-bottom:1px solid var(--ln)}
+.row .n{color:var(--mu);min-width:3ch;font-variant-numeric:tabular-nums}.row .t{flex:1}
+.row.ok .t{color:var(--c);text-shadow:0 0 14px var(--c)}
+.row input[type=checkbox]{width:1.2rem;height:1.2rem;accent-color:var(--or)}.row input[type=date]{padding:.2rem .4rem;font-size:.8rem}
+#add form{display:grid;grid-template-columns:1fr auto auto;gap:.6rem}
+.actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.8rem}
+@media(max-width:600px){#add form{grid-template-columns:1fr}header{flex-direction:column}}
+.x{border:0;background:none;color:var(--mu)}
+dialog{width:min(560px,94vw);max-height:92vh;background:var(--pn);color:var(--tx);border:1px solid var(--ln);border-radius:14px;padding:1.2rem}
+dialog::backdrop{background:#000a}dialog h2{margin:0 0 .8rem;font-size:1.2rem}
+dialog label{display:block;margin:.7rem 0 .2rem;color:var(--mu);font-size:.9rem}
+dialog textarea{width:100%;min-height:110px;background:#0e1529;border:1px solid var(--ln);border-radius:8px;padding:.6rem;color:inherit;font:inherit;resize:vertical}
+#ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:.5rem;margin:.6rem 0}
+#ph div{position:relative}#ph img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+#ph .x{position:absolute;top:3px;right:3px;background:#000b;border-radius:50%;width:1.6rem;height:1.6rem;padding:0;color:#fff}
+.det{padding:.2rem .6rem;font-size:.8rem}.mu{color:var(--mu);font-size:.8rem}
+#msg{position:fixed;left:50%;bottom:max(1rem,env(safe-area-inset-bottom));transform:translateX(-50%);background:#3b1d0a;border:1px solid var(--or);border-radius:10px;padding:.5rem .9rem;z-index:99;max-width:92vw}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main id="app">
+<header>
+  <div>
+    <h1>150+ Things I wanna do in my life</h1>
+    <p id="stat"></p>
+  </div>
+  <span class="mu">Lokal-Modus (ohne Login)</span>
+</header>
+
+<nav id="tabs">
+  <button data-v="sky" class="on">Universum</button>
+  <button data-v="cats">Kategorien</button>
+  <button data-v="all">Alle Ziele</button>
+  <button data-v="add">Neues Ziel</button>
+</nav>
+
+<section id="sky" class="v">
+  <canvas id="cv" aria-label="Sternenhimmel deiner Ziele"></canvas>
+  <div id="tip" hidden></div>
+  <p class="hint">Stern anklicken (am Handy: zweimal tippen), um Details zu öffnen und Datum, Notiz und Fotos einzutragen. Erledigte Sterne leuchten und verbinden sich.</p>
+</section>
+
+<section id="cats" class="v" hidden>
+  <div id="cards"></div>
+  <div id="catlist"></div>
+</section>
+
+<section id="all" class="v" hidden>
+  <div class="bar">
+    <input id="q" type="search" placeholder="Ziele durchsuchen">
+    <select id="f">
+      <option value="">Alle</option>
+      <option value="open">Offen</option>
+      <option value="done">Erledigt</option>
+    </select>
+  </div>
+  <div id="alllist"></div>
+</section>
+
+<section id="add" class="v" hidden>
+  <form id="nf">
+    <input id="nt" placeholder="Was möchtest du noch erleben?" required maxlength="120">
+    <select id="nc"></select>
+    <button>Ziel hinzufügen</button>
+  </form>
+  <h3 style="--c:var(--or)">Eigene Ziele</h3>
+  <div id="custom"></div>
+  <p class="hint">Lokal gespeichert im Browser dieses Geräts. Sichere deine Daten regelmäßig über das Backup.</p>
+  <div class="actions">
+    <button id="ex" type="button">Backup speichern</button>
+    <button id="imBtn" type="button">Backup laden</button>
+    <input id="imFile" type="file" accept="application/json,.json" hidden>
+  </div>
+</section>
+</main>
+
+<div id="msg" role="status" hidden></div>
+<dialog id="dlg">
+  <h2 id="dt"></h2>
+  <label><input type="checkbox" id="dok"> Erledigt</label>
+  <label for="dd">Datum</label><input type="date" id="dd">
+  <label for="dn">Notiz</label><textarea id="dn" placeholder="Wie war es? Was möchtest du festhalten?"></textarea>
+  <label>Fotos</label><div id="ph"></div><input id="pf" type="file" accept="image/*" multiple hidden>
+  <p><button id="pa" type="button">Foto hinzufügen</button> <button id="dc" type="button">Fertig</button></p>
+</dialog>
+
+<script src="data.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const fmt=d=>new Date(d).toLocaleDateString('de-DE');
+
+const STORE_KEY='b150.local.v1';
+let S={done:{},notes:{},custom:[],ph:{}};
+const msg=t=>{const m=$('#msg');m.textContent=t;m.hidden=false;clearTimeout(msg.t);msg.t=setTimeout(()=>m.hidden=true,5000)};
+
+function save(prevSnapshot){
+  try{
+    localStorage.setItem(STORE_KEY,JSON.stringify(S));
+    return true;
+  }catch{
+    if(prevSnapshot)S=prevSnapshot;
+    msg('Speicher im Browser voll (z. B. durch viele Fotos). Bitte Backup speichern oder Fotos entfernen.');
+    return false;
+  }
+}
+
+function loadLocal(){
+  try{
+    const raw=localStorage.getItem(STORE_KEY);
+    if(!raw)return;
+    const parsed=JSON.parse(raw);
+    S={
+      done:parsed.done&&typeof parsed.done==='object'?parsed.done:{},
+      notes:parsed.notes&&typeof parsed.notes==='object'?parsed.notes:{},
+      custom:Array.isArray(parsed.custom)?parsed.custom:[],
+      ph:parsed.ph&&typeof parsed.ph==='object'?parsed.ph:{}
+    };
+  }catch{
+    msg('Lokaler Speicherstand konnte nicht gelesen werden.');
+  }
+}
+
+if(!window.BUCKET||!Array.isArray(BUCKET.cats)||!Array.isArray(BUCKET.items)){
+  msg('data.js konnte nicht geladen werden.');
+}
+
+const CATS=(window.BUCKET&&BUCKET.cats)||[];
+const cat=id=>CATS.find(c=>c.id===id)||CATS[0]||{id:'other',n:'Allgemein',e:'✦',c:'#f97316'};
+let ALL=[],catSel=CATS[0]?CATS[0].id:'',stars=[],links=[],sel=null,W,H,booted=false;
+
+// ---- Tabs ----
+function show(v){
+  document.querySelectorAll('.v').forEach(s=>s.hidden=s.id!==v);
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  if(v==='sky')layout();
+}
+$('#tabs').onclick=e=>{if(e.target.dataset.v)show(e.target.dataset.v)};
+
+// ---- Listen ----
+const row=i=>{
+  const d=S.done[i.id],c=cat(i.c);
+  const hasMeta=!!S.notes[i.id]||(S.ph[i.id]||[]).length>0;
+  return `<div class="row${d?' ok':''}" style="--c:${c.c}">
+    <input type="checkbox" data-id="${i.id}" ${d?'checked':''} aria-label="erledigt">
+    <span class="n">#${i.n}</span>
+    <span class="t">${esc(i.t)}</span>
+    ${d?`<span class="mu">${fmt(d)}</span><button class="det" type="button" data-open="${i.id}">${hasMeta?'📝 Details':'Details'}</button>`:''}
+    ${String(i.id).startsWith('c')?`<button class="x" type="button" data-del="${i.id}" aria-label="löschen">✕</button>`:''}
+  </div>`;
+};
+
+function lists(){
+  $('#cards').innerHTML=CATS.map(c=>{
+    const a=ALL.filter(i=>i.c===c.id),k=a.filter(i=>S.done[i.id]).length;
+    return `<button class="card${c.id===catSel?' on':''}" type="button" data-cat="${c.id}" style="--c:${c.c}">
+      <b>${c.e} ${c.n}</b><span>${k} von ${a.length} erlebt</span>
+      <i><u style="width:${a.length?k/a.length*100:0}%"></u></i>
+    </button>`;
+  }).join('');
+  $('#catlist').innerHTML=ALL.filter(i=>i.c===catSel).map(row).join('');
+  const q=$('#q').value.trim().toLowerCase(),f=$('#f').value;
+  $('#alllist').innerHTML=CATS.map(c=>{
+    const r=ALL.filter(i=>i.c===c.id&&i.t.toLowerCase().includes(q)&&(!f||(f==='done')===!!S.done[i.id]));
+    return r.length?`<h3 style="--c:${c.c}">${c.e} ${c.n}</h3>`+r.map(row).join(''):'';
+  }).join('')||'<p class="hint">Nichts gefunden.</p>';
+  const cu=ALL.filter(i=>String(i.id).startsWith('c'));
+  $('#custom').innerHTML=cu.length?cu.map(row).join(''):'<p class="hint">Noch keine eigenen Ziele. Trag oben das erste ein.</p>';
+}
+
+function render(){
+  const base=(window.BUCKET&&BUCKET.items)||[];
+  ALL=[...base,...S.custom].map((x,k)=>({...x,n:k+1}));
+  const k=ALL.filter(i=>S.done[i.id]).length;
+  $('#stat').innerHTML=`<b>${k}</b> von ${ALL.length} Zielen erlebt`;
+  lists();
+  layout();
+}
+
+const toggle=(id,on)=>{
+  const snap=JSON.stringify(S);
+  if(on)S.done[id]=today();
+  else delete S.done[id];
+  if(!save(JSON.parse(snap)))return;
+  render();
+};
+
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset&&t.dataset.id)toggle(t.dataset.id,t.checked);
+});
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-cat],[data-del],[data-open]');
+  if(!b)return;
+  if(b.dataset.open)openDlg(b.dataset.open);
+  else if(b.dataset.cat){catSel=b.dataset.cat;lists()}
+  else if(b.dataset.del&&confirm('Dieses Ziel löschen?'))delCustom(b.dataset.del);
+});
+
+$('#q').oninput=$('#f').onchange=lists;
+
+$('#nf').onsubmit=e=>{
+  e.preventDefault();
+  const title=$('#nt').value.trim();
+  if(!title)return;
+  const snap=JSON.parse(JSON.stringify(S));
+  const id='c'+Date.now()+'_'+Math.random().toString(36).slice(2,6);
+  S.custom.push({id,t:title,c:$('#nc').value});
+  if(!save(snap))return;
+  $('#nt').value='';
+  render();
+};
+
+function delCustom(id){
+  const snap=JSON.parse(JSON.stringify(S));
+  S.custom=S.custom.filter(i=>String(i.id)!==String(id));
+  [S.done,S.notes,S.ph].forEach(o=>delete o[id]);
+  if(!save(snap))return;
+  render();
+}
+
+// ---- Backup Export & Import ----
+$('#ex').onclick=()=>{
+  const blob=new Blob([JSON.stringify({version:1,exportedAt:new Date().toISOString(),state:S},null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download=`bucketlist-backup-${today()}.json`;
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+
+$('#imBtn').onclick=()=>$('#imFile').click();
+$('#imFile').onchange=async e=>{
+  const file=e.target.files[0];
+  if(!file)return;
+  try{
+    const data=JSON.parse(await file.text());
+    const next=data.state||data;
+    if(!next||typeof next!=='object')throw new Error('Ungültiges Format');
+    const snap=JSON.parse(JSON.stringify(S));
+    S={
+      done:next.done&&typeof next.done==='object'?next.done:{},
+      notes:next.notes&&typeof next.notes==='object'?next.notes:{},
+      custom:Array.isArray(next.custom)?next.custom:[],
+      ph:next.ph&&typeof next.ph==='object'?next.ph:{}
+    };
+    if(save(snap)){render();msg('Backup erfolgreich geladen.')}
+  }catch{
+    msg('Backup-Datei konnte nicht geladen werden.');
+  }finally{
+    e.target.value='';
+  }
+};
+
+// ---- Details: Datum, Notiz, Fotos (lokal als Data-URL) ----
+const shrink=f=>new Promise((resolve,reject)=>{
+  const img=new Image();
+  const url=URL.createObjectURL(f);
+  img.onload=()=>{
+    const k=Math.min(1,1024/Math.max(img.width,img.height));
+    const c=document.createElement('canvas');
+    c.width=Math.max(1,Math.round(img.width*k));
+    c.height=Math.max(1,Math.round(img.height*k));
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    URL.revokeObjectURL(url);
+    resolve(c.toDataURL('image/jpeg',.75));
+  };
+  img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('Bild konnte nicht gelesen werden'))};
+  img.src=url;
+});
+
+const dlg=$('#dlg');let cur=null,nt=0;
+function showPh(){
+  if(!cur)return;
+  const list=S.ph[cur.id]||[];
+  $('#ph').innerHTML=list.map((src,k)=>`<div><img src="${src}" alt="Foto ${k+1}"><button class="x" type="button" data-rm="${k}" aria-label="Foto entfernen">✕</button></div>`).join('');
+}
+function fillDlg(){
+  const d=S.done[cur.id];
+  $('#dok').checked=!!d;
+  $('#dd').value=d||'';
+  $('#dd').disabled=!d;
+  $('#dn').value=S.notes[cur.id]||'';
+}
+function openDlg(id){
+  cur=ALL.find(i=>String(i.id)===String(id));
+  if(!cur)return;
+  $('#dt').textContent=`#${cur.n} ${cur.t}`;
+  fillDlg();
+  showPh();
+  if(typeof dlg.showModal==='function')dlg.showModal();
+  else dlg.setAttribute('open','');
+}
+function closeDlg(){
+  if(typeof dlg.close==='function')dlg.close();
+  else dlg.removeAttribute('open');
+}
+$('#dok').onchange=e=>{toggle(cur.id,e.target.checked);fillDlg()};
+$('#dd').onchange=e=>{
+  if(!e.target.value)return;
+  const snap=JSON.parse(JSON.stringify(S));
+  S.done[cur.id]=e.target.value;
+  if(save(snap))render();
+};
+$('#dn').oninput=e=>{
+  const val=e.target.value;
+  clearTimeout(nt);
+  nt=setTimeout(()=>{
+    nt=0;
+    const snap=JSON.parse(JSON.stringify(S));
+    if(val)S.notes[cur.id]=val;
+    else delete S.notes[cur.id];
+    save(snap);
+  },400);
+};
+$('#pa').onclick=()=>$('#pf').click();
+$('#dc').onclick=closeDlg;
+dlg.addEventListener('close',()=>{
+  if(nt){clearTimeout(nt);nt=0}
+  render();
+});
+
+$('#pf').onchange=async e=>{
+  if(!cur)return;
+  const id=String(cur.id);
+  for(const f of e.target.files){
+    try{
+      const dataUrl=await shrink(f);
+      const snap=JSON.parse(JSON.stringify(S));
+      (S.ph[id]=S.ph[id]||[]).push(dataUrl);
+      if(!save(snap))break;
+    }catch{
+      msg('Ein Foto konnte nicht verarbeitet werden.');
+    }
+  }
+  e.target.value='';
+  showPh();
+};
+
+$('#ph').onclick=e=>{
+  const k=e.target.dataset.rm;
+  if(k==null||!cur)return;
+  const id=String(cur.id);
+  const snap=JSON.parse(JSON.stringify(S));
+  (S.ph[id]||[]).splice(+k,1);
+  if(!save(snap))return;
+  showPh();
+};
+
+// ---- Universum ----
+const cv=$('#cv'),cx=cv.getContext('2d'),tip=$('#tip');
+const rnd=i=>Math.abs(Math.sin(i*127.1+311.7)*43758.5453)%1;
+const POS=[[.27,.3],[.73,.3],[.27,.76],[.73,.76]];let bg=[];
+function layout(){
+  const r=cv.getBoundingClientRect();
+  if(!r.width)return;
+  W=r.width;H=r.height;
+  const d=devicePixelRatio||1;
+  cv.width=W*d;cv.height=H*d;
+  cx.setTransform(d,0,0,d,0,0);
+  const R=Math.min(W/4,H/4)*.92,sid=sel&&sel.it.id;
+  stars=[];
+  CATS.forEach((c,ci)=>ALL.filter(i=>i.c===c.id).forEach((it,k)=>{
+    const rr=R*Math.sqrt((k+.5)/60),a=k*2.39996+ci*2;
+    stars.push({it,c,x:POS[ci][0]*W+Math.cos(a)*rr,y:POS[ci][1]*H+Math.sin(a)*rr*.88,p:rnd(it.n)*6});
+  }));
+  bg=Array.from({length:240},(_,i)=>({x:rnd(i)*W,y:rnd(i+999)*H,r:rnd(i+5)*1.1+.2,p:rnd(i+77)*6}));
+  sel=stars.find(s=>s.it.id===sid)||null;
+  links=[];
+  CATS.forEach(c=>{
+    const d=stars.filter(s=>s.c===c&&S.done[s.it.id]);
+    if(d.length<2)return;
+    const t=[d[0]],rest=d.slice(1);
+    while(rest.length){
+      let b=[1e9];
+      t.forEach(a=>rest.forEach((s,j)=>{const e=Math.hypot(a.x-s.x,a.y-s.y);if(e<b[0])b=[e,a,s,j]}));
+      links.push(b);t.push(b[2]);rest.splice(b[3],1);
+    }
+  });
+}
+
+function draw(t){
+  requestAnimationFrame(draw);
+  if($('#sky').hidden||!W)return;
+  cx.clearRect(0,0,W,H);
+  bg.forEach(b=>{cx.globalAlpha=.2+.25*Math.sin(t/1100+b.p);cx.fillStyle='#fff';cx.beginPath();cx.arc(b.x,b.y,b.r,0,7);cx.fill()});
+  cx.globalAlpha=1;
+  cx.textAlign='center';cx.font='600 13px system-ui';
+  CATS.forEach((c,ci)=>{
+    const k=ALL.filter(i=>i.c===c.id);
+    cx.fillStyle=c.c;cx.globalAlpha=.8;
+    cx.fillText(`${c.n}  ${k.filter(i=>S.done[i.id]).length}/${k.length}`,POS[ci][0]*W,POS[ci][1]*H-Math.min(W/4,H/4)*.92-10);
+  });
+  cx.globalAlpha=1;
+  links.forEach(([,a,b])=>{
+    cx.strokeStyle=a.c.c;cx.globalAlpha=.55;cx.lineWidth=1.2;cx.shadowColor=a.c.c;cx.shadowBlur=8;
+    cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke();
+  });
+  cx.globalAlpha=1;
+  stars.forEach(s=>{
+    const on=S.done[s.it.id];
+    if(on){
+      const g=1+.25*Math.sin(t/600+s.p);
+      cx.shadowColor=s.c.c;cx.shadowBlur=18;cx.fillStyle=s.c.c;cx.beginPath();cx.arc(s.x,s.y,4.2*g,0,7);cx.fill();
+      cx.shadowBlur=0;cx.fillStyle='#fff';cx.beginPath();cx.arc(s.x,s.y,1.8,0,7);cx.fill();
+    }else{
+      cx.shadowBlur=0;cx.fillStyle='#8ea0c8';cx.globalAlpha=.55;cx.beginPath();cx.arc(s.x,s.y,1.9,0,7);cx.fill();cx.globalAlpha=1;
+    }
+    if(s===sel){cx.shadowBlur=0;cx.strokeStyle='#fff';cx.beginPath();cx.arc(s.x,s.y,9,0,7);cx.stroke()}
+  });
+  cx.shadowBlur=0;
+}
+
+const near=e=>{
+  const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  let b=null,m=18;
+  stars.forEach(s=>{const d=Math.hypot(s.x-x,s.y-y);if(d<m){m=d;b=s}});
+  return b;
+};
+
+function tipFor(s){
+  if(!s){tip.hidden=true;return}
+  const d=S.done[s.it.id];
+  tip.innerHTML=`<b>#${s.it.n} ${esc(s.it.t)}</b><br>${d?'Erlebt am '+fmt(d):'Noch offen'}`;
+  tip.style.left=s.x+'px';tip.style.top=s.y+'px';tip.hidden=false;
+}
+
+cv.onpointermove=e=>{if(e.pointerType==='mouse'){sel=near(e);tipFor(sel);cv.style.cursor=sel?'pointer':'default'}};
+cv.onclick=e=>{const s=near(e);if(s&&s===sel)openDlg(s.it.id);else{sel=s;tipFor(sel)}};
+addEventListener('resize',layout);
+
+function init(){
+  loadLocal();
+  if(!booted){
+    booted=true;
+    $('#nc').innerHTML=CATS.map(c=>`<option value="${c.id}">${c.e} ${c.n}</option>`).join('');
+    requestAnimationFrame(draw);
+  }
+  render();
+  show('sky');
+}
+
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+init();
+</script>
+</body>
+</html>
